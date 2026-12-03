@@ -26,8 +26,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        # 24 is the supported minimum line. "latest" warns before a future Node breaks something.
-        node: ['24', 'latest']
+        # Pinned to the supported line. "latest" picked up a pre-release (27.0.0-alpha) and broke the tests.
+        node: ['24']
     steps:
       - uses: actions/checkout@v7
 
@@ -36,10 +36,11 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
 
-      - name: Install the latest Hugo (extended)
+      # Pinned: Hugo 0.171.0 ships no macOS extended tarball, so the setup step fails.
+      - name: Install Hugo (extended)
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: latest
+          hugo-version: '0.168.0'
           extended: true
 
       - run: hugo version
