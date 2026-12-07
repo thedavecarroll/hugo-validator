@@ -50,7 +50,7 @@
     "commander": "^15.1.0",
     "html-validate": "^11.24.0",
     "stylelint": "^17.16.0",
-    "stylelint-config-standard-scss": "^17.0.0"
+    "stylelint-config-standard-scss": "^18.0.0"
   },
   "engines": {
     "node": ">=24.8.0"
